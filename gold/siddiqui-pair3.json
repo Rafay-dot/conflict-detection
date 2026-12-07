@@ -1,0 +1,21 @@
+{
+  "pair_id": "siddiqui-pair3",
+  "domain": "economics (labour / management)",
+  "paper_a": {
+    "title": "Does Working from Home Work? Evidence from a Chinese Experiment",
+    "authors": "Nicholas Bloom, James Liang, John Roberts, Zhichun Jenny Ying",
+    "year": 2013,
+    "doi_or_url": "http://www.nber.org/papers/w18871"
+  },
+  "paper_b": {
+    "title": "Work from Home and Productivity: Evidence from Personnel and Analytics Data on Information Technology Professionals",
+    "authors": "Michael Gibbs, Friederike Mengel, Christoph Siemroth",
+    "year": 2023,
+    "doi_or_url": "https://doi.org/10.1086/721803"
+  },
+  "conflicting_claim": "Working from home increases employee productivity.",
+  "conflict_type": "definition_scope_mismatch",
+  "evidence_a": "Abstract and Section II.B: 249 volunteer call-centre employees at CTrip (Shanghai), randomised by even or odd birthday, worked from home 4 days a week for 9 months. Section III.A, Table 2: performance +0.232 SD; log phone calls +0.120 (about 13% more calls per week). Section III.B, Table 3: most of the gain comes from more minutes worked per shift.",
+  "evidence_b": "Abstract and Section 1: over 10,000 skilled IT professionals at HCL Technologies (India), all moved to WFH abruptly in March 2020 because of Covid-19; prior studies are described as covering low-skilled, individual jobs. Section 3.1, Table 4: hours worked +1.6 to 2.1 per day, output about -0.5 pp, productivity (output per hour) -19% (8-19% range in the abstract).",
+  "explanation": "The papers seem to contradict each other (+13% vs -8 to -19%), but they study different conditions. Paper A covers low-skilled, individual call-centre work, volunteers who met strict home-office criteria, a planned randomised experiment and output per shift. Paper B covers collaborative, high-skilled IT work, everyone forced home during a pandemic, a before/after comparison, and output per hour worked (B's employees produced roughly the same output but worked longer). The conflict is mainly about scope: population, task type, selection and productivity definition."
+}

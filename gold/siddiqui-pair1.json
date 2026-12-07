@@ -1,0 +1,21 @@
+{
+  "pair_id": "siddiqui-pair1",
+  "domain": "computer science (knowledge graph completion)",
+  "paper_a": {
+    "title": "A Novel Embedding Model for Knowledge Base Completion Based on Convolutional Neural Network",
+    "authors": "Dai Quoc Nguyen, Tu Dinh Nguyen, Dat Quoc Nguyen, Dinh Phung",
+    "year": 2018,
+    "doi_or_url": "https://arxiv.org/abs/1712.02121"
+  },
+  "paper_b": {
+    "title": "A Re-evaluation of Knowledge Graph Completion Methods",
+    "authors": "Zhiqing Sun, Shikhar Vashishth, Soumya Sanyal, Partha Talukdar, Yiming Yang",
+    "year": 2020,
+    "doi_or_url": "https://arxiv.org/abs/1911.03903"
+  },
+  "conflicting_claim": "ConvKB achieves state-of-the-art link prediction on FB15k-237 (MRR 0.396), outperforming earlier embedding models such as ConvE and TransE.",
+  "conflict_type": "methodological_disagreement",
+  "evidence_a": "Section 3.4 and Table 3: on FB15k-237 ConvKB reports MR 257, MRR 0.396, Hits@10 51.7, the best MRR and Hits@10 among the compared models (ConvE MRR 0.316). Section 3.2: the valid triple is ranked among corrupted triples by score; the paper does not say how ties between equal scores are broken.",
+  "evidence_b": "Section 3.1 and Table 1: ConvKB's MRR gain over ConvE is +21.8% on FB15k-237 but -42.3% on WN18RR. Figure 1: about 58.5% of negative triples receive exactly the same score as the valid triple. Section 4: TOP, BOTTOM and RANDOM tie-breaking protocols. Section 5.4 and Table 2 (FB15k-237, authors' own code): ConvKB MRR 0.243, MR 309, Hits@10 0.421 under RANDOM (0.407 under TOP), below ConvE (0.324), RotatE (0.336) and TuckER (0.353).",
+  "explanation": "Paper A's gains come from an evaluation protocol that puts the correct triple at the top of a group of tied scores; ConvKB gives the same score to many candidate triples, so this protocol inflates its results. Under the fair RANDOM protocol proposed by Paper B, ConvKB's FB15k-237 MRR falls from about 0.40 to 0.24 and it ranks below ConvE, RotatE and TuckER. The disagreement is caused by the evaluation method, not by a different dataset; it could also be read as a replication failure, since Paper B re-runs the authors' own code."
+}

@@ -1,0 +1,49 @@
+<conflict_types>
+- contradictory_results: the studies report opposing findings for the same question.
+- methodological_disagreement: differences in methods, data, statistical analysis or experimental/evaluation setup lead to different conclusions.
+- replication_failure: a later study repeats the earlier study and cannot reproduce its reported result.
+- definition_scope_mismatch: the apparent conflict comes from different definitions, populations, settings or conditions, so the two results are not directly comparable.
+- effect_size_disagreement: both studies find an effect in the same direction but estimate very different magnitudes.
+- outdated_information: a claim from an earlier paper is challenged by more recent evidence.
+</conflict_types>
+
+Your task: read the two papers in <paper_a> and <paper_b> below and identify the main scientific conflict between them.
+
+<paper_a>
+<title>{{A_TITLE}}</title>
+<text>{{A_TEXT}}</text>
+</paper_a>
+
+<paper_b>
+<title>{{B_TITLE}}</title>
+<text>{{B_TEXT}}</text>
+</paper_b>
+
+<instructions>
+1. Identify the single most important claim on which the two papers disagree. State it as a concrete, checkable claim (name the method, effect or quantity), not as a general topic.
+2. Choose exactly one label from <conflict_types>. Before choosing contradictory_results, check whether the difference can be explained by different methods, data, populations or definitions; if so, prefer the more specific label.
+3. In the explanation, say what Paper A finds, what Paper B finds, and the most likely reason for the disagreement. Refer to the papers as "Paper A" and "Paper B".
+4. Use only information contained in the two texts.
+</instructions>
+
+<reasoning_steps>
+Think step by step before you answer, and write this reasoning into the "analysis" field:
+a) For Paper A and for Paper B separately, extract: the research question, the method and data, the population or setting, how the outcome is defined or measured, and the main finding.
+b) Compare the two papers on each of these dimensions and note where they differ.
+c) Decide whether the papers make opposite claims about the same thing, or whether a difference in method, data, population or definition explains the disagreement.
+d) Only then write the conflicting claim, choose the conflict type and write the explanation.
+</reasoning_steps>
+
+<output_format>
+Return only one JSON object, with no text before or after it, using exactly these keys in this order:
+{
+  "analysis": {
+    "paper_a": "question, method/data, population/setting, outcome definition, main finding",
+    "paper_b": "question, method/data, population/setting, outcome definition, main finding",
+    "comparison": "where the two papers differ and which difference best explains the disagreement"
+  },
+  "conflicting_claim": "one sentence stating the specific claim on which Paper A and Paper B disagree",
+  "conflict_type": "exactly one label from <conflict_types>",
+  "explanation": "two to four sentences explaining what each paper finds and why they disagree"
+}
+</output_format>

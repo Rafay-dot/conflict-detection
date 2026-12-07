@@ -1,0 +1,21 @@
+{
+  "pair_id": "siddiqui-pair1",
+  "strategy": "s2_foundational",
+  "condition": "title",
+  "sample": 0,
+  "provider": "openai",
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0.0,
+  "timestamp": "2026-12-07T21:47:30.648746",
+  "output": {
+    "conflicting_claim": "The CNN-based embedding model proposed in Paper A achieves superior performance on knowledge base completion benchmarks compared to existing methods",
+    "conflict_type": "contradictory_results",
+    "explanation": "Paper A introduces a novel convolutional neural network embedding model and claims it outperforms prior approaches on knowledge base completion tasks. Paper B, a re‑evaluation of knowledge graph completion methods, reports that the CNN model does not achieve higher accuracy than existing techniques. The disagreement most likely stems from differing evaluation protocols or datasets used in the re‑evaluation, leading to opposite conclusions about the model's effectiveness."
+  },
+  "parse_error": null,
+  "raw_response": "{\"conflicting_claim\":\"The CNN-based embedding model proposed in Paper A achieves superior performance on knowledge base completion benchmarks compared to existing methods\",\"conflict_type\":\"contradictory_results\",\"explanation\":\"Paper A introduces a novel convolutional neural network embedding model and claims it outperforms prior approaches on knowledge base completion tasks. Paper B, a re‑evaluation of knowledge graph completion methods, reports that the CNN model does not achieve higher accuracy than existing techniques. The disagreement most likely stems from differing evaluation protocols or datasets used in the re‑evaluation, leading to opposite conclusions about the model's effectiveness.\"}",
+  "prompt": {
+    "system": "You are an experienced scientific peer reviewer. Your job is to compare two research papers on the same question and explain precisely where and why they disagree. You only use the information in the texts you are given, and you always answer with a single valid JSON object.",
+    "user": "<conflict_types>\n- contradictory_results: the studies report opposing findings for the same question.\n- methodological_disagreement: differences in methods, data, statistical analysis or experimental/evaluation setup lead to different conclusions.\n- replication_failure: a later study repeats the earlier study and cannot reproduce its reported result.\n- definition_scope_mismatch: the apparent conflict comes from different definitions, populations, settings or conditions, so the two results are not directly comparable.\n- effect_size_disagreement: both studies find an effect in the same direction but estimate very different magnitudes.\n- outdated_information: a claim from an earlier paper is challenged by more recent evidence.\n</conflict_types>\n\nYour task: read the two papers in <paper_a> and <paper_b> below and identify the main scientific conflict between them.\n\n<paper_a>\n<title>A Novel Embedding Model for Knowledge Base Completion Based on Convolutional Neural Network</title>\n<text>(Only the title is given.)</text>\n</paper_a>\n\n<paper_b>\n<title>A Re-evaluation of Knowledge Graph Completion Methods</title>\n<text>(Only the title is given.)</text>\n</paper_b>\n\n<instructions>\n1. Identify the single most important claim on which the two papers disagree. State it as a concrete, checkable claim (name the method, effect or quantity), not as a general topic.\n2. Choose exactly one label from <conflict_types>. Before choosing contradictory_results, check whether the difference can be explained by different methods, data, populations or definitions; if so, prefer the more specific label.\n3. In the explanation, say what Paper A finds, what Paper B finds, and the most likely reason for the disagreement. Refer to the papers as \"Paper A\" and \"Paper B\".\n4. Use only information contained in the two texts.\n</instructions>\n\n<output_format>\nReturn only one JSON object, with no text before or after it, using exactly these keys:\n{\n  \"conflicting_claim\": \"one sentence stating the specific claim on which Paper A and Paper B disagree\",\n  \"conflict_type\": \"exactly one label from <conflict_types>\",\n  \"explanation\": \"two to four sentences explaining what each paper finds and why they disagree\"\n}\n</output_format>\n"
+  }
+}

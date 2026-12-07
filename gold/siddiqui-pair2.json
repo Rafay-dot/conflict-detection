@@ -1,0 +1,21 @@
+{
+  "pair_id": "siddiqui-pair2",
+  "domain": "psychology / behavioural economics",
+  "paper_a": {
+    "title": "The Hot Hand in Basketball: On the Misperception of Random Sequences",
+    "authors": "Thomas Gilovich, Robert Vallone, Amos Tversky",
+    "year": 1985,
+    "doi_or_url": "https://doi.org/10.1016/0010-0285(85)90010-6"
+  },
+  "paper_b": {
+    "title": "Surprised by the Hot Hand Fallacy? A Truth in the Law of Small Numbers",
+    "authors": "Joshua B. Miller, Adam Sanjurjo",
+    "year": 2018,
+    "doi_or_url": "https://arxiv.org/abs/1902.01265"
+  },
+  "conflicting_claim": "Basketball players do not have a hot hand: the chance of a hit after a streak of hits is no higher than after a streak of misses, so belief in the hot hand is a cognitive illusion.",
+  "conflict_type": "methodological_disagreement",
+  "evidence_a": "Study 4 (Cornell controlled shooting experiment, 26 players, 100 shots each), Table 4: P(hit | previous hit) 48% vs P(hit | previous miss) 47%; P(hit | 3 hits) vs P(hit | 3 misses) not significant (paired t < 1); serial correlations negative for 14 of 26 players. Studies 2 and 3 (76ers field goals, Table 1; Celtics free throws, Table 3) reach the same conclusion.",
+  "evidence_b": "Section 2 (Theorem 1): the sample estimate of P(hit | k hits) is biased downward in finite sequences (streak selection bias). Section 3.2: with n = 100 and p = .5 the expected difference under no hot hand is -8 percentage points, so GVT's observed +4 pp is 12 pp above chance. Section 3.3 and Table 2: the bias-corrected average difference is +13 pp (p < .01, SE 4.7 pp). Section 3.5: the conclusion is reversed.",
+  "explanation": "Both papers use the same Cornell shooting data, but Paper B proves that the measure Paper A used, the difference between hit rates after streaks of hits and after streaks of misses, is biased towards a negative value in short sequences. After correcting for this bias the same data show a significant hot hand effect of about +13 percentage points, the opposite of Paper A's conclusion. The disagreement comes from the statistical method, not from new data; it can also be read as outdated information, since the later paper overturns the earlier one."
+}

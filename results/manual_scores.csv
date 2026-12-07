@@ -1,0 +1,19 @@
+condition,strategy,pair_id,sample,claim_correct,explanation_score,notes
+abstract,s1_naive,siddiqui-pair1,0,Y,4,"Names flawed evaluation protocol, but vaguely"
+abstract,s1_naive,siddiqui-pair2,0,Y,4,Mentions the bias but calls it a direct clash of results
+abstract,s1_naive,siddiqui-pair3,0,Y,3,"Only says results are opposite, no reason given"
+abstract,s2_foundational,siddiqui-pair1,0,Y,4,"Protocol reason, but does not say ConvKB is affected"
+abstract,s2_foundational,siddiqui-pair2,0,Y,5,Names the biased measure used by Paper A
+abstract,s2_foundational,siddiqui-pair3,0,Y,4,"Populations/contexts/measurement, but generic"
+abstract,s3_fewshot,siddiqui-pair1,0,Y,4,"Protocol reason, ConvKB only 'likely' affected"
+abstract,s3_fewshot,siddiqui-pair2,0,Y,5,Names the bias in the conditional-dependence measure
+abstract,s3_fewshot,siddiqui-pair3,0,Y,5,Excellent scope reasoning but chose the wrong label (methodological)
+abstract,s4_cot,siddiqui-pair1,0,Y,4,"Protocol reason, ConvKB 'may not' be superior"
+abstract,s4_cot,siddiqui-pair2,0,Y,5,Standard vs bias-corrected analysis
+abstract,s4_cot,siddiqui-pair3,0,Y,4,"Populations, designs, metrics named generically"
+abstract_swap,s2_foundational,siddiqui-pair1,0,Y,4,Same as unswapped; roles handled correctly
+abstract_swap,s2_foundational,siddiqui-pair2,0,Y,5,Same quality as unswapped
+abstract_swap,s2_foundational,siddiqui-pair3,0,Y,5,"Good reasoning, but label flipped to methodological when order swapped"
+title,s2_foundational,siddiqui-pair1,0,Y,3,Guesses protocols or datasets; not grounded
+title,s2_foundational,siddiqui-pair2,0,Y,2,Says there is no methodological difference: wrong reason
+title,s2_foundational,siddiqui-pair3,0,Y,4,Titles reveal the different settings

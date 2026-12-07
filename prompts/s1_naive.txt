@@ -1,0 +1,9 @@
+Here are two research papers.
+
+Paper A: {{A_TITLE}}
+{{A_TEXT}}
+
+Paper B: {{B_TITLE}}
+{{B_TEXT}}
+
+What do these two papers disagree on? Answer in JSON with the keys "conflicting_claim", "conflict_type" and "explanation". conflict_type must be one of: contradictory_results, methodological_disagreement, replication_failure, definition_scope_mismatch, effect_size_disagreement, outdated_information.

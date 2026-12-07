@@ -1,0 +1,21 @@
+{
+  "pair_id": "siddiqui-pair3",
+  "strategy": "s1_naive",
+  "condition": "abstract",
+  "sample": 0,
+  "provider": "openai",
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0.0,
+  "timestamp": "2026-12-07T21:44:00.217347",
+  "output": {
+    "conflicting_claim": "WFH improves employee performance vs. WFH reduces employee productivity",
+    "conflict_type": "contradictory_results",
+    "explanation": "Paper A finds a 13% (up to 22% after selection) performance increase for Chinese call‑center workers working from home, while Paper B finds an 8‑19% decline in productivity for Indian IT professionals during remote work, showing opposite conclusions about the impact of WFH."
+  },
+  "parse_error": null,
+  "raw_response": "{\"conflicting_claim\":\"WFH improves employee performance vs. WFH reduces employee productivity\",\"conflict_type\":\"contradictory_results\",\"explanation\":\"Paper A finds a 13% (up to 22% after selection) performance increase for Chinese call‑center workers working from home, while Paper B finds an 8‑19% decline in productivity for Indian IT professionals during remote work, showing opposite conclusions about the impact of WFH.\"}",
+  "prompt": {
+    "system": "",
+    "user": "Here are two research papers.\n\nPaper A: Does Working from Home Work? Evidence from a Chinese Experiment\nAbout 10% of US employees now regularly work from home (WFH), but there are concerns this can lead to “shirking from home.” We report the results of a WFH experiment at CTrip, a 16,000-employee, NASDAQ-listed Chinese travel agency. Call center employees who volunteered to WFH were randomly assigned to work from home or in the office for 9 months. Home working led to a 13% performance increase, of which about 9% was from working more minutes per shift (fewer breaks and sick-days) and 4% from more calls per minute (attributed to a quieter working environment). Home workers also reported improved work satisfaction and experienced less turnover, but their promotion rate conditional on performance fell. Due to the success of the experiment, CTrip rolled-out the option to WFH to the whole firm and allowed the experimental employees to re-select between the home or office. Interestingly, over half of them switched, which led to the gains from WFH almost doubling to 22%. This highlights the benefits of learning and selection effects when adopting modern management practices like WFH.\n\nPaper B: Work from Home & Productivity: Evidence from Personnel & Analytics Data on IT Professionals\nWe study employee productivity (output per hour worked) before and during the working from home period of the Covid-19 pandemic, using personnel and analytics data from over 10,000 skilled professionals at a large Indian IT services company. Hours worked increased, including a rise of 18% outside normal business hours. Average output declined slightly and employee productivity fell 8-19%. We then analyze determinants of changes in productivity. An important source is higher communication costs. Time spent on coordination activities and meetings increased, while uninterrupted work hours shrank considerably. Employees networked with fewer individuals and business units, both inside and outside the firm. They received less coaching and 1:1 meetings with supervisors. The findings suggest key issues for firms to address in implementing remote work.\n\nWhat do these two papers disagree on? Answer in JSON with the keys \"conflicting_claim\", \"conflict_type\" and \"explanation\". conflict_type must be one of: contradictory_results, methodological_disagreement, replication_failure, definition_scope_mismatch, effect_size_disagreement, outdated_information.\n"
+  }
+}

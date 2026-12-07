@@ -1,0 +1,21 @@
+{
+  "pair_id": "siddiqui-pair2",
+  "strategy": "s1_naive",
+  "condition": "abstract",
+  "sample": 0,
+  "provider": "openai",
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0.0,
+  "timestamp": "2026-12-07T21:43:59.292180",
+  "output": {
+    "conflicting_claim": "Paper A reports no evidence for a positive correlation (hot hand) in basketball shooting, while Paper B argues that after correcting a bias the canonical hot‑hand study actually shows a significant hot‑hand effect",
+    "conflict_type": "contradictory_results",
+    "explanation": "The two studies reach opposite conclusions about whether players exhibit a hot hand. Paper A’s analyses of NBA data and controlled experiments find no streak‑related performance boost, whereas Paper B identifies a statistical bias in the original methodology and claims that correcting it reverses the earlier null finding, supporting the existence of a hot hand. This direct clash of empirical outcomes constitutes a contradictory‑results conflict."
+  },
+  "parse_error": null,
+  "raw_response": "{\"conflicting_claim\":\"Paper A reports no evidence for a positive correlation (hot hand) in basketball shooting, while Paper B argues that after correcting a bias the canonical hot‑hand study actually shows a significant hot‑hand effect\",\"conflict_type\":\"contradictory_results\",\"explanation\":\"The two studies reach opposite conclusions about whether players exhibit a hot hand. Paper A’s analyses of NBA data and controlled experiments find no streak‑related performance boost, whereas Paper B identifies a statistical bias in the original methodology and claims that correcting it reverses the earlier null finding, supporting the existence of a hot hand. This direct clash of empirical outcomes constitutes a contradictory‑results conflict.\"}",
+  "prompt": {
+    "system": "",
+    "user": "Here are two research papers.\n\nPaper A: The Hot Hand in Basketball: On the Misperception of Random Sequences\nWe investigate the origin and the validity of common beliefs regarding “the hot hand” and “streak shooting” in the game of basketball. Basketball players and fans alike tend to believe that a player’s chance of hitting a shot are greater following a hit than following a miss on the previous shot. However, detailed analyses of the shooting records of the Philadelphia 76ers provided no evidence for a positive correlation between the outcomes of successive shots. The same conclusions emerged from free-throw records of the Boston Celtics, and from a controlled shooting experiment with the men and women of Cornell’s varsity teams. The outcomes of previous shots influenced Cornell players’ predictions but not their performance. The belief in the hot hand and the “detection” of streaks in random sequences is attributed to a general misconception of chance according to which even short random sequences are thought to be highly representative of their generating process.\n\nPaper B: Surprised by the Hot Hand Fallacy? A Truth in the Law of Small Numbers\nWe prove that a subtle but substantial bias exists in a common measure of the conditional dependence of present outcomes on streaks of past outcomes in sequential data. The magnitude of this streak selection bias generally decreases as the sequence gets longer, but increases in streak length, and remains substantial for a range of sequence lengths often used in empirical work. We observe that the canonical study in the influential hot hand fallacy literature, along with replications, are vulnerable to the bias. Upon correcting for the bias we find that the long-standing conclusions of the canonical study are reversed.\n\nWhat do these two papers disagree on? Answer in JSON with the keys \"conflicting_claim\", \"conflict_type\" and \"explanation\". conflict_type must be one of: contradictory_results, methodological_disagreement, replication_failure, definition_scope_mismatch, effect_size_disagreement, outdated_information.\n"
+  }
+}

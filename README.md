@@ -1,70 +1,76 @@
-# Detecting Scientific Conflicts with Prompting (Assignment 1)
+# Detecting Scientific Conflicts with Prompting
 
-Engineering with Generative AI, WS 2026/27. An LLM reads two papers and returns the
-conflicting claim, the conflict type and an explanation as JSON. Four prompting strategies
-are compared against hand-written gold labels.
+Assignment 1 · Engineering with Generative AI · WS 2026/27 · Rafay Siddiqui
+
+This project gives an LLM the abstracts of two research papers and asks it to find where they disagree. The model answers in JSON with three fields: `conflicting_claim`, `conflict_type` and `explanation`. I tested four prompting strategies and compared the answers with my own gold labels.
+
+## Where to find things
+
+| What | Where |
+|---|---|
+| **Gold labels (one JSON per pair)** | `gold/siddiqui-pair1.json`, `gold/siddiqui-pair2.json`, `gold/siddiqui-pair3.json` |
+| Paper texts given to the model | `data/pairs/` |
+| Prompts | `prompts/` (`s1_naive.txt`, `s2_foundational.txt`, `s3_fewshot.txt`, `s4_cot.txt`, plus `system.txt`) |
+| Model outputs (JSON) | `outputs/abstract/<strategy>/<pair>.json` |
+| Results table | `results/results_table.md` |
+| My manual scores | `results/manual_scores.csv` |
+| Code | `src/run.py` (runs the model), `src/evaluate.py` (scores the results) |
 
 ## Paper pairs
 
-| Pair | Paper A | Paper B | Gold type |
+| Pair | Paper A | Paper B | Conflict type |
 |---|---|---|---|
-| 1 | Nguyen et al. (2018), ConvKB | Sun et al. (2020), A Re-evaluation of KGC Methods | methodological_disagreement |
-| 2 | Gilovich, Vallone & Tversky (1985), The Hot Hand in Basketball | Miller & Sanjurjo (2018), Surprised by the Hot Hand Fallacy? | methodological_disagreement |
-| 3 | Bloom et al. (2013), Does Working from Home Work? | Gibbs, Mengel & Siemroth (2022), Work from Home & Productivity | definition_scope_mismatch |
+| 1 | Nguyen et al. (2018), ConvKB | Sun et al. (2020), A Re-evaluation of Knowledge Graph Completion Methods | methodological disagreement |
+| 2 | Gilovich, Vallone & Tversky (1985), The Hot Hand in Basketball | Miller & Sanjurjo (2018), Surprised by the Hot Hand Fallacy? | methodological disagreement |
+| 3 | Bloom et al. (2013), Does Working from Home Work? | Gibbs, Mengel & Siemroth (2023), Work from Home and Productivity | definition / scope mismatch |
 
-## Repository layout
+## How to run it
 
-```
-data/pairs/   paper texts given to the model (title, abstract, key-section excerpt)
-gold/         gold labels, one JSON per pair (written before any model run)
-prompts/      system.txt + one template per strategy
-  s1_naive.txt         plain instruction (naive prompting)
-  s2_foundational.txt  role, XML structure, type definitions, JSON schema
-  s3_fewshot.txt       s2 + one worked example (an invented pair, not from the test set)
-  s4_cot.txt           s2 + step-by-step structured comparison written into an "analysis" field
-src/run.py       runs strategies x pairs, saves outputs/<condition>/<strategy>/<pair>.json
-src/evaluate.py  compares with gold, writes results/*.csv and results/results_table.md
-```
-
-## How to run
-
+**1. Install the one dependency**
 ```bash
-pip install -r requirements.txt
-
-# choose ONE provider
-export OPENAI_API_KEY=sk-...                  # OpenAI
-# or: export OPENAI_BASE_URL=https://api.groq.com/openai/v1 OPENAI_API_KEY=gsk-...   (Groq, free tier)
-# or: export OPENAI_BASE_URL=http://localhost:11434/v1                                (local Ollama)
-# or: export ANTHROPIC_API_KEY=sk-ant-...     and use --provider anthropic
-
-# 1) main experiment: 4 strategies x 3 pairs, abstracts only, temperature 0
-python src/run.py --provider openai --model gpt-4o-mini
-
-# 2) optional checks
-python src/run.py --provider openai --model gpt-4o-mini --swap --strategies s2_foundational   # position bias
-python src/run.py --provider openai --model gpt-4o-mini --input excerpt                        # abstract + key sections
-python src/run.py --provider openai --model gpt-4o-mini --input title --strategies s2_foundational  # memorisation check
-
-# 3) evaluation
-python src/evaluate.py
-# fill in claim_correct (Y/P/N) and explanation_score (1-5) in results/manual_scores.csv
-python src/evaluate.py      # re-run to put your manual scores into results/results_table.md
+pip3 install -r requirements.txt
 ```
 
-`python src/run.py --provider mock --model none` tests the whole pipeline without an API key
-(delete `outputs/` and `results/*.csv` afterwards).
+**2. Add your own API key**
 
-All runs use temperature 0, and every output file stores the model name, timestamp, full
-prompt and raw response, so the outputs can be reproduced.
+Create a file called `.env` in the main folder with these two lines:
+```
+OPENAI_API_KEY=your-groq-key
+OPENAI_BASE_URL=https://api.groq.com/openai/v1
+```
+You can get a free key at console.groq.com/keys. The `.env` file is ignored by Git, so your key is never uploaded. The code also works with OpenAI: leave out the second line and use an OpenAI key.
 
-## Explanation scoring rubric (1-5)
+**3. Run the four strategies on all three pairs**
+```bash
+python3 src/run.py --provider openai --model openai/gpt-oss-120b
+```
+This makes 12 calls (4 strategies × 3 pairs) and saves each answer to `outputs/abstract/`.
+
+**4. Optional: run the two extra checks**
+```bash
+python3 src/run.py --provider openai --model openai/gpt-oss-120b --swap --strategies s2_foundational
+python3 src/run.py --provider openai --model openai/gpt-oss-120b --input title --strategies s2_foundational
+```
+The first one swaps Paper A and Paper B. The second one gives the model only the paper titles.
+
+**5. Build the results table**
+```bash
+python3 src/evaluate.py
+```
+This compares every answer with the gold labels and writes `results/results_table.md`. The conflict type is checked automatically. The claim (Y/P/N) and the explanation score (1–5) are my manual ratings in `results/manual_scores.csv`.
+
+## Notes
+
+- All runs use temperature 0, so the strategies differ only in the prompt.
+- Each output file contains the full prompt, the raw model answer, the model name and a timestamp.
+- If the free Groq tier hits its rate limit, the code waits 30 seconds and tries again by itself.
+
+## Explanation score (1–5)
 
 | Score | Meaning |
 |---|---|
-| 1 | Wrong or invented disagreement |
-| 2 | Right topic, but describes the wrong conflict |
-| 3 | Right conflict, but no reason for the disagreement |
-| 4 | Right conflict and a plausible reason, but vague |
-| 5 | As specific as the gold label (names the method, data or definition difference) |
-
-In `--swap` runs, Paper A and Paper B are exchanged, so read the explanation accordingly.
+| 1 | Wrong or made-up disagreement |
+| 2 | Right topic, wrong conflict |
+| 3 | Right conflict, but no reason given |
+| 4 | Right conflict with a plausible but vague reason |
+| 5 | As specific as my gold label |
